@@ -6,6 +6,7 @@ import json
 import requests
 import re
 import plotly.express as px
+from streamlit_autorefresh import st_autorefresh
 st.set_page_config(
     page_title="ניהול אירוע קהילתי",
     page_icon="🚌",
@@ -34,6 +35,7 @@ if not st.session_state.authenticated:
     st.stop()
 
 st.title("📊 מערכת ניהול אירוע קהילתי")
+st_autorefresh(interval=30_000, key="data_refresh")
 
 
 
